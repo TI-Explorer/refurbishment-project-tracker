@@ -13,6 +13,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
+import javafx.scene.control.Alert;
 /**
  *
  * @author eman
@@ -56,10 +57,55 @@ public class ViewProjectsView {
                 projectListView.getItems().add(formattedProject);
             }
         }
-
+        
+           //allows for users to double click on an event in the event list to see the project details
+          projectListView.setOnMouseClicked(event -> {
+              //makes sure the user has double clicked the project
+              if (event.getClickCount() == 2){
+                  
+                  int selectedIndex = projectListView.getSelectionModel().getSelectedIndex();
+                  
+                  //makes sure that the index is greater than 0 and makes sure that the project list is not empty 
+                  if (selectedIndex >= 0 && !projects.isEmpty()){
+                      
+                      Project selectedProject = projects.get(selectedIndex);
+                      
+                      //makes an alert popup that can show the project details
+                      Alert detailPopup = new Alert(Alert.AlertType.INFORMATION);
+                      detailPopup.setTitle("Project details");
+                      detailPopup.setHeaderText("Details for: '" + selectedProject.getName() + "'");
+                      
+                      //format the data to be shown
+                      String details = String.format(
+                              "Project ID: %d\n" + 
+                              "Name: %s\n" + 
+                              "Status: %s\n" + 
+                              "Initial Cost: $%.2f\n" + 
+                              "Potential Sell Price: $%.2f\n" + 
+                              "Calculated Profit: $%.2f\n\n", 
+                              selectedProject.getID(), 
+                              selectedProject.getName(), 
+                              selectedProject.getStatus(), 
+                              selectedProject.getInitialPrice(), 
+                              selectedProject.getPotentialSellPrice(), 
+                              selectedProject.calculateProfit());
+                              
+                              //display the text and do not close the dialouge box
+                              detailPopup.setContentText(details);
+                              detailPopup.showAndWait();
+                  
+                  }
+              
+                  
+              }
+              
+          
+          });
         formGrid.add(projectListView, 0, 1);
         
         //return the grid with the formatted data
         return formGrid;
     }
+    
+    
 }

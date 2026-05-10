@@ -97,7 +97,7 @@ public class Project {
     }
     
     //calculate the total cost of a project
-    public double calculateTotalCost(){
+    private double calculateTotalCost(){
         double total = 0.0;
         
         for(MaterialCost material : this.materialCosts){

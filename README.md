@@ -32,4 +32,4 @@ CREATE TABLE labor_log (
     project_id INTEGER REFERENCES project(project_id) ON DELETE CASCADE,
     hours_worked NUMERIC(10, 2) NOT NULL,
     hourly_rate NUMERIC(10, 2) NOT NULL
-);```
+);

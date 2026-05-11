@@ -1,6 +1,6 @@
 # Refurbishment Project Tracker
 
-##Setup & Installation
+## Setup & Installation
 1. Clone the repository
 2. Ensure that PostgreSQL is installed and running on your local machine
 3. Execute the SQL table creation scripts
@@ -8,7 +8,7 @@
 5. Build and run the project via NetBeans or your preferred IDE
 
 
-##SQL table creation scripts
+## SQL table creation scripts
 ```sql
 CREATE TABLE project (
     project_id SERIAL PRIMARY KEY,

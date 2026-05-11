@@ -124,8 +124,11 @@ public class Project {
            
            net = this.potentialItemSellPrice - totalCost;
        }
+       else if (potentialItemSellPrice == 0.0){
+           return 0.0;
+       }
        else{
-           System.out.println("ERROR THERE NEEDS TO BE A SELL PRICE TO CALCULATE PROFIT");
+           System.out.println("ERROR THERE NEEDS TO BE A POSITIVE SELL PRICE TO CALCULATE PROFIT");
            return -0.0;
        }
        return net;

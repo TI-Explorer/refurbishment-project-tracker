@@ -12,22 +12,31 @@ import java.sql.SQLException;
  * @author eman
  */
 public class databaseConnection {
-    //connection information
-    private static final String DB_URL = "jdbc:postgresql://localhost:5432/refurb_tracker";
-    private static final String DB_USER = "postgres";
-    private static final String DB_PASSWORD = "password123";
-    
-    public static Connection getConnection(){
-        Connection connection = null;
-        //attempt to connect to the database using the provided creds
+ 
+    public static Connection getConnection() throws SQLException{
+        
+        //connection variables
+        String url;
+        String user;
+        String password;
+        
+        //get the variables from the .env file
         try {
-            connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
-            System.out.println("\nSUCCESS: Connected to the internal PostgresSQL database\n");
-        } catch(SQLException error){
-            System.out.println("\nERROR: Failed to connect to database\n");
-            System.out.println(error.getMessage());
+            url = EnvConfig.require("DB_URL");
+            user = EnvConfig.require("DB_USER");
+            password = EnvConfig.require("DB_PASSWORD");
+        } catch (IllegalStateException error) {
+            throw new SQLException("Database settings are missing! \n Error: " + error.getMessage());
         }
         
-        return connection;
+        //connect to the database and display a success message before returning
+        try {
+            Connection conn = DriverManager.getConnection(url, user, password);
+            System.out.println("\nSuccess: Connected to the PostgreSQL database\n");
+            return conn;
+        } catch (SQLException error) {
+            System.err.println("There was an error connecting to the database! \nError: " + error.getMessage());
+            throw error;
+        }
     }
 }

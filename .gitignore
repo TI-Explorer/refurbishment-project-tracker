@@ -1,0 +1,11 @@
+# Local secrets
+.env
+
+# Maven build output
+target/
+
+# IDE settings
+nbproject/private/
+.idea/
+.vscode/
+*.iml
